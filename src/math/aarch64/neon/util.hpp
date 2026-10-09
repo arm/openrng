@@ -27,6 +27,26 @@ inline float64x2_t ld1(const double *p) { return vld1q_f64(p); }
 inline void st1(float *p, float32x4_t x) { vst1q_f32(p, x); }
 inline void st1(double *p, float64x2_t x) { vst1q_f64(p, x); }
 
+inline float32x4x2_t ld2(const float *p) { return vld2q_f32(p); }
+inline float64x2x2_t ld2(const double *p) { return vld2q_f64(p); }
+
+inline float32x4x2_t create2(float32x4_t x, float32x4_t y) {
+  return {
+      {x, y}
+  };
+}
+inline float64x2x2_t create2(float64x2_t x, float64x2_t y) {
+  return {
+      {x, y}
+  };
+}
+
+inline void st2(float *p, float32x4x2_t x) { vst2q_f32(p, x); }
+inline void st2(double *p, float64x2x2_t x) { vst2q_f64(p, x); }
+
+inline float32x4_t sqrt(float32x4_t x) { return vsqrtq_f32(x); }
+inline float64x2_t sqrt(float64x2_t x) { return vsqrtq_f64(x); }
+
 inline float32x4_t fma(float32x4_t x, float32x4_t y, float32x4_t z) {
   return vfmaq_f32(z, x, y);
 }
