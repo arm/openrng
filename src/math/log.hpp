@@ -12,10 +12,13 @@
 #include <utils/concepts.hpp>
 
 #include <cassert>
+#ifdef OPENRNG_USE_AOR
+#include <cmath>
+#endif
 #include <cstdint>
 #include <numbers>
 
-namespace openrng::math {
+namespace openrng::math::native {
 namespace {
 
 inline double log(double x) {
@@ -72,6 +75,22 @@ inline float log(float x) {
   return (p + y * r2);
 }
 
+} // namespace
+} // namespace openrng::math::native
+
+namespace openrng::math {
+#ifdef OPENRNG_USE_AOR
+namespace {
+// AOR exports scalar log/logf under the standard C names. Selecting it here
+// also covers generic kernels and scalar tails in Linux/AArch64 builds.
+inline float log(float x) { return ::logf(x); }
+inline double log(double x) { return ::log(x); }
+} // namespace
+#else
+using native::log;
+#endif
+
+namespace {
 /**
  * Approximate log(n!) for non-negative integer n.
  *

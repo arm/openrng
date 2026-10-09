@@ -15,8 +15,8 @@
 
 #pragma once
 
-#include <math/aarch64/log.hpp>
 #include <math/aarch64/sve/erfinv_data.hpp>
+#include <math/aarch64/sve/log.hpp>
 #include <math/aarch64/sve/util.hpp>
 
 #include <arm_sve.h>
@@ -28,8 +28,7 @@ inline svfloat32_t special(svbool_t pg, svfloat32_t x) {
   using d = erfinv_data<float>;
   const auto ax = svabs_x(pg, x);
   const auto t = svdivr_x(
-      pg, svsqrt_x(pg, svneg_x(pg, math::sve::log(svsubr_x(pg, ax, 1), pg))),
-      1);
+      pg, svsqrt_x(pg, svneg_x(pg, native::log(svsubr_x(pg, ax, 1), pg))), 1);
 
   const auto sign = sveor_x(pg, svreinterpret_u32(ax), svreinterpret_u32(x));
   const auto ts = svreinterpret_f32(svorr_x(pg, sign, svreinterpret_u32(t)));
@@ -42,7 +41,7 @@ inline svfloat32_t special(svbool_t pg, svfloat32_t x) {
 inline svfloat64_t special(svbool_t pg, svfloat64_t x) {
   using d = erfinv_data<double>;
   const auto ax = svabs_x(pg, x);
-  auto t = svneg_x(pg, math::sve::log(svsubr_x(pg, ax, 1), pg));
+  auto t = svneg_x(pg, native::log(svsubr_x(pg, ax, 1), pg));
   t = svdivr_x(pg, svsqrt_x(pg, t), 1);
   const auto sign = sveor_x(pg, svreinterpret_u64(ax), svreinterpret_u64(x));
   const auto ts = svreinterpret_f64(svorr_x(pg, sign, svreinterpret_u64(t)));

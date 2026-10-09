@@ -11,26 +11,26 @@
 
 #include <arm_neon.h>
 
-namespace openrng::math::neon {
+namespace openrng::math::neon::native {
 namespace {
 
-inline float log(float x) { return math::log(x); }
+inline float log(float x) { return math::native::log(x); }
 
-inline double log(double x) { return math::log(x); }
+inline double log(double x) { return math::native::log(x); }
 inline float32x4_t log(float32x4_t x) {
   return float32x4_t{
-      math::log(vgetq_lane_f32(x, 0)),
-      math::log(vgetq_lane_f32(x, 1)),
-      math::log(vgetq_lane_f32(x, 2)),
-      math::log(vgetq_lane_f32(x, 3)),
+      math::native::log(vgetq_lane_f32(x, 0)),
+      math::native::log(vgetq_lane_f32(x, 1)),
+      math::native::log(vgetq_lane_f32(x, 2)),
+      math::native::log(vgetq_lane_f32(x, 3)),
   };
 }
 
 inline float64x2_t log(float64x2_t x) {
   return float64x2_t{
-      math::log(vgetq_lane_f64(x, 0)),
-      math::log(vgetq_lane_f64(x, 1)),
+      math::native::log(vgetq_lane_f64(x, 0)),
+      math::native::log(vgetq_lane_f64(x, 1)),
   };
 }
 } // namespace
-} // namespace openrng::math::neon
+} // namespace openrng::math::neon::native

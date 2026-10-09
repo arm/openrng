@@ -65,6 +65,36 @@ the `-DOPENRNG_INTERFACE=ilp64` to the cmake command.
 By default, OpenRNG builds a static library. To build a shared library, add the
 `-DBUILD_SHARED_LIBS=On` to the cmake command.
 
+### Optional Arm Optimized Routines backend
+
+On Linux/AArch64, `-DOPENRNG_USE_AOR=ON` enables Arm Optimized Routines
+(AOR) through the AArch64 math providers. This option defaults to `OFF`.
+Floating-point results may differ from the default backend.
+
+To reuse an installed static AOR library, set
+`-DOPENRNG_AOR_ROOT=/path/to/aor`. The prefix must contain
+`include/mathlib.h` and `lib/libmathlib.a` (or `lib64/libmathlib.a`).
+OpenRNG checks the required scalar and vector interfaces at configure time.
+OpenRNG does not install this externally supplied library; the application
+or packager must distribute it as needed. The archive must be built with PIC
+when building shared OpenRNG. If a larger project's build uses CMake
+ExternalProject to build AOR and OpenRNG, it must finish installing AOR
+before configuring OpenRNG.
+
+Without `OPENRNG_AOR_ROOT`, OpenRNG builds and installs its pinned AOR
+dependency. Custom downloads may be configured through
+`-DOPENRNG_AOR_GIT_URL=...` and `-DOPENRNG_AOR_REVISION=...`, or existing
+sources used with `-DOPENRNG_AOR_SOURCE_DIR=...`. An installed prefix takes
+precedence over these settings.
+
+When linking static OpenRNG, additionally pass `-lmathlib`. For an external
+AOR installation, also add its library directory with `-L/path/to/aor/lib`:
+
+```
+cc example.c -I/path/to/install/include -L/path/to/install/lib \
+  -lopenrng -lmathlib -lm -o example
+```
+
 ### Download, build and install OpenRNG on Windows
 
 This section describes the steps and the environment required to build and install
