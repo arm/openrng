@@ -21,4 +21,17 @@ constexpr inline float64x2_t dup(double x) { return float64x2_t{x, x}; }
 constexpr inline uint32x4_t dup(uint32_t x) { return uint32x4_t{x, x, x, x}; }
 constexpr inline uint64x2_t dup(uint64_t x) { return uint64x2_t{x, x}; }
 
+inline float32x4_t ld1(const float *p) { return vld1q_f32(p); }
+inline float64x2_t ld1(const double *p) { return vld1q_f64(p); }
+
+inline void st1(float *p, float32x4_t x) { vst1q_f32(p, x); }
+inline void st1(double *p, float64x2_t x) { vst1q_f64(p, x); }
+
+inline float32x4_t fma(float32x4_t x, float32x4_t y, float32x4_t z) {
+  return vfmaq_f32(z, x, y);
+}
+inline float64x2_t fma(float64x2_t x, float64x2_t y, float64x2_t z) {
+  return vfmaq_f64(z, x, y);
+}
+
 } // namespace openrng::math::neon

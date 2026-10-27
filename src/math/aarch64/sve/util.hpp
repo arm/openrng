@@ -7,9 +7,31 @@
 
 #pragma once
 
+#include <utils/concepts.hpp>
+
 #include <arm_sve.h>
+#include <cstdint>
 
 namespace openrng::math::sve {
+
+inline svfloat32_t dup(float x) { return svdup_f32(x); }
+inline svfloat64_t dup(double x) { return svdup_f64(x); }
+
+template <openrng::FloatingPoint T> inline svbool_t ptrue();
+
+template <> inline svbool_t ptrue<float>() { return svptrue_b32(); }
+template <> inline svbool_t ptrue<double>() { return svptrue_b64(); }
+
+template <openrng::FloatingPoint T>
+inline svbool_t whilelt(int64_t i, int64_t n);
+
+template <> inline svbool_t whilelt<float>(int64_t i, int64_t n) {
+  return svwhilelt_b32(i, n);
+}
+
+template <> inline svbool_t whilelt<double>(int64_t i, int64_t n) {
+  return svwhilelt_b64(i, n);
+}
 
 template <int N> inline svfloat32_t horner(svfloat32_t x, const float poly[]) {
   const auto pg = svptrue_b32();
