@@ -22,7 +22,7 @@ permissions:
 jobs:
   linux:
     name: Linux / GCC / ${{ matrix.interface }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 60
 
     strategy:
