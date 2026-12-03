@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: <text>Copyright 2024 Arm Limited and/or its
+ * SPDX-FileCopyrightText: <text>Copyright 2024, 2026 Arm Limited and/or its
  * affiliates <open-source-office@arm.com></text>
  *
  * SPDX-License-Identifier: MIT OR Apache-2.0 WITH LLVM-exception
@@ -155,6 +155,78 @@ TEST_CASE("Binomial bad arguments", "[binomial]") {
     const double bad_p = GENERATE_COPY(-0.1, 1.1);
     errcode = viRngBinomial(method, stream, n, buffer, ntrial, bad_p);
     REQUIRE(errcode == VSL_ERROR_BADARGS);
+  }
+
+  errcode = vslDeleteStream(&stream);
+  REQUIRE(errcode == VSL_ERROR_OK);
+}
+
+TEST_CASE("Binomial supports one trial", "[binomial]") {
+  const int n = 100;
+  const int ntrial = 1;
+  const double p = 0.5;
+  std::vector<int> buffer(n);
+
+  VSLStreamStatePtr stream;
+  int errcode = vslNewStream(&stream, VSL_BRNG_MCG59, 0);
+  REQUIRE(errcode == VSL_ERROR_OK);
+
+  errcode = viRngBinomial(VSL_RNG_METHOD_BINOMIAL_BTPE, stream, n,
+                          buffer.data(), ntrial, p);
+  REQUIRE(errcode == VSL_ERROR_OK);
+
+  // Whether it's 0 or 1 for p=0.5 is implementation defined.
+  for (const int value : buffer) {
+    CAPTURE(value);
+    REQUIRE((value == 0 || value == 1));
+  }
+
+  errcode = vslDeleteStream(&stream);
+  REQUIRE(errcode == VSL_ERROR_OK);
+}
+
+TEST_CASE("Binomial with probability 0", "[binomial]") {
+  const int n = 100;
+  const int ntrial = 10;
+  const double p = 0;
+  std::vector<int> buffer(n);
+
+  VSLStreamStatePtr stream;
+  int errcode = vslNewStream(&stream, VSL_BRNG_MCG59, 0);
+  REQUIRE(errcode == VSL_ERROR_OK);
+
+  errcode = viRngBinomial(VSL_RNG_METHOD_BINOMIAL_BTPE, stream, n,
+                          buffer.data(), ntrial, p);
+  REQUIRE(errcode == VSL_ERROR_OK);
+
+  REQUIRE(errcode == VSL_ERROR_OK);
+  for (const int value : buffer) {
+    CAPTURE(value);
+    REQUIRE(value == 0);
+  }
+
+  errcode = vslDeleteStream(&stream);
+  REQUIRE(errcode == VSL_ERROR_OK);
+}
+
+TEST_CASE("Binomial with probability 1", "[binomial]") {
+  const int n = 100;
+  const int ntrial = 10;
+  const double p = 1;
+  std::vector<int> buffer(n);
+
+  VSLStreamStatePtr stream;
+  VSLStreamStatePtr ref_stream;
+  int errcode = vslNewStream(&stream, VSL_BRNG_MCG59, 0);
+  REQUIRE(errcode == VSL_ERROR_OK);
+
+  errcode = viRngBinomial(VSL_RNG_METHOD_BINOMIAL_BTPE, stream, n,
+                          buffer.data(), ntrial, p);
+  REQUIRE(errcode == VSL_ERROR_OK);
+
+  for (const int value : buffer) {
+    CAPTURE(value);
+    REQUIRE(value == ntrial);
   }
 
   errcode = vslDeleteStream(&stream);
