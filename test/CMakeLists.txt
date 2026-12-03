@@ -51,6 +51,7 @@ set(TEST_SOURCES
     distributions/gaussianmv.cpp
     distributions/geometric.cpp
     distributions/gumbel.cpp
+    distributions/hypergeometric.cpp
     distributions/laplace.cpp
     distributions/lognormal.cpp
     distributions/multinomial.cpp

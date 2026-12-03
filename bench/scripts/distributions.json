@@ -33,7 +33,19 @@
   },
   "Hypergeometric": {
     "type": "discrete",
-    "params": ["l", "s", "m"]
+    "params": ["l", "s", "m"],
+    "default_args": [1000, 300, 500],
+    "additional_args": [
+      [160, 79, 80],
+      [100000, 1000, 4000],
+      [1000, 400, 300],
+      [1000000, 500000, 500000],
+      [20, 10, 10],
+      [160, 64, 48],
+      [100, 10, 10],
+      [100000, 10, 400]
+    ],
+    "supported_methods": ["h2pe"]
   },
   "Poisson": {
     "type": "discrete",

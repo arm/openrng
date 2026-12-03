@@ -2131,6 +2131,44 @@ extern "C" {
 /**
  * \ingroup groupDistMethods
  *
+ * VSL_RNG_METHOD_HYPERGEOMETRIC_H2PE invokes the H2PE method, see [1], using an
+ * accept/reject approach, to transform a sequence of uniformly distributed
+ * numbers in the interval \f$[0, 1)\f$ into a sequence following a
+ * hypergeometric distribution.
+ *
+ * H2PE is used when \f$M-k_L \geq 40\f$ and \f$k_L < k_H\f$, where
+ *
+ * \f[
+ * M = \left\lfloor
+ * \frac{\min(s+1,l-s+1)\min(m+1,l-m+1)}{l+2}
+ * \right\rfloor,
+ * \f]
+ *
+ * \f[
+ * k_L = \max(0,\min(s,l-s)-\max(m,l-m)),
+ * \f]
+ *
+ * \f[
+ * k_H = \min(\min(m,l-m),\min(s,l-s)).
+ * \f]
+ *
+ * Otherwise, the inverse transformation (ICDF) method is used.
+ *
+ * For more information, see \ref VSL_RNG_METHOD_HYPERGEOMETRIC_H2PE.
+ *
+ * References
+ * ==========
+ *
+ * [1] Kachitvichyanukul, Voratas and Schmeiser, Bruce W.,
+ * "Computer Generation of Hypergeometric Random Variates",
+ * Journal of Statistical Computation and Simulation Vol. 22, 1985,
+ * pp. 127-145.
+ */
+#define VSL_RNG_METHOD_HYPERGEOMETRIC_H2PE 0
+
+/**
+ * \ingroup groupDistMethods
+ *
  * VSL_RNG_METHOD_GEOMETRIC_ICDF invokes the ICDF method to calculate the
  * geometric distribution from a set of uniformly distributed numbers in the
  * interval \f$[0, 1)\f$.
@@ -3046,16 +3084,31 @@ int viRngGeometric(const openrng_int_t method, VSLStreamStatePtr stream,
  *
  * Generates integer variates according to the Hypergeometric distribution.
  *
- * \warning Not implemented in \armplref.
+ * The probability function can be defined as
  *
- * \param[in] method
- * \param[in] stream
- * \param[in] n
- * \param[in] r
- * \param[in] l
- * \param[in] s
- * \param[in] m
- * \return \ref VSL_ERROR_FEATURE_NOT_IMPLEMENTED
+ * \f[
+ * P(X=k;\ l,\ s,\ m) =
+ * \frac{{m \choose k}{l-m \choose s-k}}{{l \choose s}}\,
+ * \f]
+ *
+ * for \f$k\in\{\max(0, s+m-l), \ldots, \min(s,m)\}\f$. The lot contains
+ * \f$l\f$ elements, of which \f$m\f$ are marked, and \f$s\f$ elements are
+ * sampled without replacement.
+ *
+ * \param[in] method Method used for transforming from a uniform distribution
+ * to a hypergeometric distribution. Valid value for `method` is:
+ *   - \ref VSL_RNG_METHOD_HYPERGEOMETRIC_H2PE.
+ * \param[in] stream Pointer to an initialized stream.
+ * \param[in] n Number of output elements.
+ * \param[out] r Pre-allocated buffer, of at least size `n`. On return, this
+ * contains `n` elements of a hypergeometric distribution.
+ * \param[in] l Number of elements in the lot.
+ * Constraint: `l >= 0`.
+ * \param[in] s Number of elements sampled without replacement.
+ * Constraint: `0 <= s <= l`.
+ * \param[in] m Number of marked elements in the lot.
+ * Constraint: `0 <= m <= l`.
+ * \return See \ref groupError.
  */
 int viRngHypergeometric(const openrng_int_t method, VSLStreamStatePtr stream,
                         const openrng_int_t n, int r[], const int l,

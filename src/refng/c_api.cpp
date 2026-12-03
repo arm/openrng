@@ -15,6 +15,7 @@
 #include <distributions/gaussianmv.hpp>
 #include <distributions/geometric.hpp>
 #include <distributions/gumbel.hpp>
+#include <distributions/hypergeometric.hpp>
 #include <distributions/laplace.hpp>
 #include <distributions/lognormal.hpp>
 #include <distributions/multinomial.hpp>
@@ -197,9 +198,15 @@ int riRngGeometric(const refng_int_t method, VSLStreamStatePtr stream,
   return refng::distribution::geometric::fill(method, generator, n, r, p);
 }
 
-int riRngHypergeometric(const refng_int_t, VSLStreamStatePtr, const refng_int_t,
-                        int[], const int, const int, const int) {
-  return VSL_ERROR_FEATURE_NOT_IMPLEMENTED;
+int riRngHypergeometric(const refng_int_t method, VSLStreamStatePtr stream,
+                        const refng_int_t n, int r[], const int l, const int s,
+                        const int m) {
+  auto [generator, error] = refng::Generator::extract(stream);
+  if (error) {
+    return error;
+  }
+  return refng::distribution::hypergeometric::fill(method, generator, n, r, l,
+                                                   s, m);
 }
 
 int riRngMultinomial(const refng_int_t method, VSLStreamStatePtr stream,
