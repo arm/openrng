@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: <text>Copyright 2024 Arm Limited and/or its
+ * SPDX-FileCopyrightText: <text>Copyright 2024, 2026 Arm Limited and/or its
  * affiliates <open-source-office@arm.com></text>
  *
  * SPDX-License-Identifier: MIT OR Apache-2.0 WITH LLVM-exception
@@ -36,6 +36,16 @@ int fill(const int64_t method, Generator *generator, const int64_t n,
   }
 
   if (n == 0) {
+    return VSL_ERROR_OK;
+  }
+
+  if (p == 0.0) {
+    std::fill_n(r, n, 0);
+    return VSL_ERROR_OK;
+  }
+
+  if (p == 1.0) {
+    std::fill_n(r, n, static_cast<int32_t>(ntrial));
     return VSL_ERROR_OK;
   }
 

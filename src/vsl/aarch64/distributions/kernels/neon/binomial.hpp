@@ -20,7 +20,15 @@ template <> struct icdf<CPUFeatures::neon> {
            const int64_t n, const double p) {
     static_assert(sizeof(*buffer) == sizeof(float));
     auto *floatView = reinterpret_cast<float *>(buffer);
+
     generator->fill(N, floatView);
+
+    if (n == 1) {
+      for (int64_t i = 0; i < N; i++) {
+        buffer[i] = floatView[i] > 1.0 - p ? 1 : 0;
+      }
+      return;
+    }
 
     const int mean = std::ceil(n * std::min(1.0 - p, p));
     const int s = std::ceil(std::sqrt(n * p * (1.0 - p)));
@@ -95,13 +103,17 @@ template <> struct icdf<CPUFeatures::neon> {
 
   inline void calculateA(const int K, const float *H, int *A) {
     const double s = K - 1;
-    int i = 0;
-    for (int j = 0; j < K; j++) {
-      const double x = j / s;
-      while (!(H[i] <= x && x <= H[i + 1])) {
-        i++;
+    int j = 0;
+    for (int i = 0; j < K; i++) {
+      const double cdf = H[i + 1];
+
+      // Find the last grid point at or below CDF(x).
+      const int lastFillIndex = std::min(K - 1, static_cast<int>(cdf * s));
+
+      // Fill the consecutive grid points that map to this candidate.
+      while (j <= lastFillIndex) {
+        A[j++] = i;
       }
-      A[j] = i;
     }
   }
 };
