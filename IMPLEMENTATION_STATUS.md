@@ -43,7 +43,7 @@ The available distributions in the API, both continuous and discrete, are:
 | GaussianMV        | Implemented             |
 | Geometric         | Implemented             |
 | Gumbel            | Implemented             |
-| Hypergeometric    | Not Implemented         |
+| Hypergeometric    | Implemented             |
 | Laplace           | Implemented             |
 | Lognormal         | Implemented             |
 | Multinomial       | Implemented             |

@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: <text>Copyright 2024 Arm Limited and/or its
+ * SPDX-FileCopyrightText: <text>Copyright 2024, 2026 Arm Limited and/or its
  * affiliates <open-source-office@arm.com></text>
  *
  * SPDX-License-Identifier: MIT OR Apache-2.0 WITH LLVM-exception
@@ -11,6 +11,7 @@
 #include <math/util.hpp>
 #include <utils/concepts.hpp>
 
+#include <cassert>
 #include <cstdint>
 #include <numbers>
 
@@ -69,6 +70,27 @@ inline float log(float x) {
   y += q * r2;
   p = r + std::numbers::ln2_v<float> * n;
   return (p + y * r2);
+}
+
+/**
+ * Approximate log(n!) for non-negative integer n.
+ *
+ * Uses Stirling's approximation from https://dlmf.nist.gov/5.11:
+ * log(n!) ~ (n + 1/2)log(n) - n + 1/2 log(2*pi)
+ *           + 1/(12n) - 1/(360n^3) + ...
+ */
+inline double log_factorial_stirling(const int64_t value) {
+  assert(value >= 0);
+
+  if (value <= 31) {
+    return log_factorial_data::table[value];
+  }
+
+  const double x = value;
+  const double inverseX = 1.0 / x;
+
+  return (x + 0.5) * log(x) - x + 0.91893853320467274178 +
+         inverseX * (1.0 / 12.0 - inverseX * inverseX * (1.0 / 360.0));
 }
 
 } // namespace

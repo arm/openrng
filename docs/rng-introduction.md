@@ -210,23 +210,25 @@ which fill pre-allocated buffers of type `int`.
 The following is a list of all discrete distributions that are available
 in \armplref.
 
-| Distribution | Description                                 |
-| :----------- | :------------------------------------------ |
-| Bernoulli    | Bernoulli distribution                      |
-| Binomial     | Binomial distribution                       |
-| Geometric    | Geometric distribution                      |
-| Multinomial  | Multinomial distribution                    |
-| Poisson      | Poisson distribution                        |
-| PoissonV     | Poisson distribution with varying mean      |
-| Uniform (int)| Uniform distribution on the interval [a,b)  |
-| UniformBits32| Uniformly distributed bits in 32-bit chunks |
-| UniformBits64| Uniformly distributed bits in 64-bit chunks |
+| Distribution   | Description                                 |
+| :------------- | :------------------------------------------ |
+| Bernoulli      | Bernoulli distribution                      |
+| Binomial       | Binomial distribution                       |
+| Geometric      | Geometric distribution                      |
+| Hypergeometric | Hypergeometric distribution                 |
+| Multinomial    | Multinomial distribution                    |
+| Poisson        | Poisson distribution                        |
+| PoissonV       | Poisson distribution with varying mean      |
+| Uniform (int)  | Uniform distribution on the interval [a,b)  |
+| UniformBits32  | Uniformly distributed bits in 32-bit chunks |
+| UniformBits64  | Uniformly distributed bits in 64-bit chunks |
 
 These distributions correspond to the following API functions:
 
   * \ref viRngBernoulli
   * \ref viRngBinomial
   * \ref viRngGeometric
+  * \ref viRngHypergeometric
   * \ref viRngMultinomial
   * \ref viRngPoisson
   * \ref viRngPoissonV
@@ -240,12 +242,10 @@ have _not_ been implemented in \armplref.
 
 | Distribution      | Description                            |
 | :---------------- | :------------------------------------- |
-| Hypergeometric    | Hypergeometric distribution            |
 | Negative binomial | Negative binomial distribution         |
 
 These distributions correspond to the following API functions:
 
-  * \ref viRngHypergeometric
   * \ref viRngNegbinomial
 
 

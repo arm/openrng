@@ -14,6 +14,7 @@
 #include <distributions/kernels/neon/gaussian_icdf.hpp>
 #include <distributions/kernels/neon/gaussianmv.hpp>
 #include <distributions/kernels/neon/geometric.hpp>
+#include <distributions/kernels/neon/hypergeometric.hpp>
 #include <distributions/kernels/neon/laplace.hpp>
 #include <distributions/kernels/neon/poisson.hpp>
 #include <distributions/kernels/neon/poissonv.hpp>

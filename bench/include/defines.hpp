@@ -55,6 +55,7 @@ const std::unordered_map<std::string_view, int> defines = {
     {"GUMBEL_ICDF",               VSL_RNG_METHOD_GUMBEL_ICDF              },
     {"BERNOULLI_ICDF",            VSL_RNG_METHOD_BERNOULLI_ICDF           },
     {"BINOMIAL_BTPE",             VSL_RNG_METHOD_BINOMIAL_BTPE            },
+    {"HYPERGEOMETRIC_H2PE",       VSL_RNG_METHOD_HYPERGEOMETRIC_H2PE      },
     {"GEOMETRIC_ICDF",            VSL_RNG_METHOD_GEOMETRIC_ICDF           },
     {"CAUCHY_ICDF",               VSL_RNG_METHOD_CAUCHY_ICDF              },
     {"POISSON_PTPE",              VSL_RNG_METHOD_POISSON_PTPE             },
