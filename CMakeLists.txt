@@ -45,6 +45,8 @@ set(OPENRNG_ROOT ${CMAKE_CURRENT_SOURCE_DIR})
 # Enable position-independent code globally.
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
+option(OPENRNG_USE_AOR "Use Arm Optimized Routines for math functions" OFF)
+
 option(OPENRNG_ENABLE_ASAN "Enable -fsanitize=address everywhere" OFF)
 if(OPENRNG_ENABLE_ASAN)
     add_compile_options(-fsanitize=address)

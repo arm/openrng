@@ -22,11 +22,11 @@
 #include <arm_sve.h>
 #include <numbers>
 
-namespace openrng::math::sve {
+namespace openrng::math::sve::native {
 
-inline float log(float x) { return math::log(x); }
+inline float log(float x) { return math::native::log(x); }
 
-inline double log(double x) { return math::log(x); }
+inline double log(double x) { return math::native::log(x); }
 
 /**
  * Single-precision log(x).
@@ -86,4 +86,4 @@ inline svfloat64_t log(svfloat64_t x, svbool_t pg) {
   y = svmla_x(pg, p, r2, y);
   return svmla_x(pg, hi, r2, y);
 }
-} // namespace openrng::math::sve
+} // namespace openrng::math::sve::native

@@ -15,8 +15,8 @@
 
 #pragma once
 
-#include <math/aarch64/log.hpp>
 #include <math/aarch64/neon/erfinv_data.hpp>
+#include <math/aarch64/neon/log.hpp>
 #include <math/aarch64/neon/util.hpp>
 #include <math/util.hpp>
 
@@ -37,7 +37,8 @@ inline float64x2_t lookup(const double *c, uint8x16_t idx) {
 inline float32x4_t special(float32x4_t x) {
   using d = erfinv_data<float>;
   const auto t =
-      1 / vsqrtq_f32(vnegq_f32(log(vsubq_f32(dup(1.0f), vabsq_f32(x)))));
+      1 /
+      vsqrtq_f32(vnegq_f32(native::log(vsubq_f32(dup(1.0f), vabsq_f32(x)))));
   const auto ts = vbslq_f32(dup(0x7fffffffu), t, x);
   const auto q = vfmaq_f32(d::Q_50[0], vaddq_f32(t, d::Q_50[1]), t);
   return vdivq_f32(horner<5>(t, d::P_50), vmulq_f32(ts, q));
@@ -46,7 +47,7 @@ inline float32x4_t special(float32x4_t x) {
 inline float64x2_t special(float64x2_t x) {
   using d = erfinv_data<double>;
   const auto t =
-      1 / vsqrtq_f64(vnegq_f64(log(vsubq_f64(dup(1.0), vabsq_f64(x)))));
+      1 / vsqrtq_f64(vnegq_f64(native::log(vsubq_f64(dup(1.0), vabsq_f64(x)))));
   const auto ts = vbslq_f64(dup(uint64_t{0x7fffffffffffffff}), t, x);
   const auto q = horner<9>(t, d::Q_57);
   return horner<8>(t, d::P_57) / vmulq_f64(ts, q);

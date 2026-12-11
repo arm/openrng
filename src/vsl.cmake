@@ -51,6 +51,15 @@ else()
   message(FATAL_ERROR "Unsupported target processor: ${CMAKE_SYSTEM_PROCESSOR}")
 endif()
 
+if(OPENRNG_USE_AOR)
+  include(${OPENRNG_ROOT}/cmake/ArmOptimizedRoutines.cmake)
+  target_link_libraries(openrng PRIVATE openrng_aor)
+  target_compile_definitions(openrng PRIVATE OPENRNG_USE_AOR=1)
+  if(BUILD_SHARED_LIBS)
+    target_link_options(openrng PRIVATE "LINKER:--exclude-libs,libmathlib.a")
+  endif()
+endif()
+
 target_sources(openrng PRIVATE
   vsl/c_api.cpp
   ${VSL_GENERIC_SOURCES}
@@ -58,7 +67,7 @@ target_sources(openrng PRIVATE
 
 # libc and libm don't exist on Windows. Let the linker decide for itself.
 if(NOT WIN32)
-  target_link_libraries(openrng c m)
+  target_link_libraries(openrng PUBLIC c m)
 endif()
 
 target_include_directories(openrng
