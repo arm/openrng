@@ -9,6 +9,8 @@
 
 #include <distributions/kernels/box_muller_2.hpp>
 #include <math/aarch64/log.hpp>
+#include <math/aarch64/neon/util.hpp>
+#include <math/aarch64/sincospi.hpp>
 #include <math/cospi.hpp>
 #include <math/sinpi.hpp>
 
@@ -46,7 +48,21 @@ template <> struct BoxMuller2<CPUFeatures::neon> {
 
     // Fill all pairs using the Box Muller 2 method.
     generator->fill(evenValuesRemaining, adjustedBase);
-    for (uint64_t i = 0; i < evenValuesRemaining; i += 2) {
+    uint64_t i = 0;
+#ifdef OPENRNG_USE_AOR
+    namespace ns = math::neon;
+
+    constexpr uint64_t lanes = 16 / sizeof(T);
+    for (; evenValuesRemaining - i >= 2 * lanes; i += 2 * lanes) {
+      const auto u = ns::ld2(adjustedBase + i);
+      const auto radius = ns::sqrt(ns::log(u.val[0]) * T{-2}) * sigma;
+      const auto sc = ns::sincospi(u.val[1] * T{2});
+      const auto y = ns::create2(ns::fma(radius, sc.val[0], ns::dup(a)),
+                                 ns::fma(radius, sc.val[1], ns::dup(a)));
+      ns::st2(adjustedBase + i, y);
+    }
+#endif
+    for (; i < evenValuesRemaining; i += 2) {
       const auto u1 = adjustedBase[i];
       const auto u2 = adjustedBase[i + 1];
       adjustedBase[i + 0] =
