@@ -44,6 +44,9 @@ inline float64x2x2_t create2(float64x2_t x, float64x2_t y) {
 inline void st2(float *p, float32x4x2_t x) { vst2q_f32(p, x); }
 inline void st2(double *p, float64x2x2_t x) { vst2q_f64(p, x); }
 
+inline float32x4_t neg(float32x4_t x) { return vnegq_f32(x); }
+inline float64x2_t neg(float64x2_t x) { return vnegq_f64(x); }
+
 inline float32x4_t sqrt(float32x4_t x) { return vsqrtq_f32(x); }
 inline float64x2_t sqrt(float64x2_t x) { return vsqrtq_f64(x); }
 

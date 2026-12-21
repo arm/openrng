@@ -9,6 +9,7 @@
 
 #include <distributions/kernels/rayleigh.hpp>
 #include <math/aarch64/log.hpp>
+#include <math/aarch64/neon/util.hpp>
 
 namespace openrng::distribution::rayleigh {
 
@@ -21,7 +22,17 @@ template <> struct ICDF<CPUFeatures::neon> {
 
     generator->fill(n, r);
 
-    for (int64_t i = 0; i < n; i++) {
+    int64_t i = 0;
+#ifdef OPENRNG_USE_AOR
+    namespace ns = math::neon;
+
+    constexpr int64_t lanes = 16 / sizeof(T);
+    for (; n - i >= lanes; i += lanes) {
+      const auto radius = ns::sqrt(ns::neg(ns::log(ns::ld1(r + i))));
+      ns::st1(r + i, ns::fma(radius, ns::dup(beta), ns::dup(a)));
+    }
+#endif
+    for (; i < n; i++) {
       r[i] = beta * std::sqrt(-math::log(r[i])) + a;
     }
 
