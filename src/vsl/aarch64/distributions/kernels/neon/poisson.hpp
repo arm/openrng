@@ -116,7 +116,7 @@ template <> struct icdf<CPUFeatures::neon> {
 
 /**
  * PTPE (Poisson, Triangle, Parallelogram, Exponential)
- * generates binomial elements using accept/reject approach.
+ * generates Poisson elements using accept/reject approach.
  */
 template <> struct ptpe<CPUFeatures::neon> {
   Generator *generator;
@@ -269,7 +269,7 @@ template <> struct PTPE<CPUFeatures::neon> {
     assert(generator != nullptr);
     /*
       PTPE produces valid variates for lambda >= 27.
-      For cases where this is not satisied, we use inverse transform.
+      For cases where this is not satisfied, we use inverse transform.
     */
 
     if (lambda >= 27) {

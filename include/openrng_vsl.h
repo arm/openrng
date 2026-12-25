@@ -2121,7 +2121,7 @@ extern "C" {
  * References
  * ==========
  *
- * [1] Kachitvichyanukul, Voratas and Schmeise, Bruce W.,
+ * [1] Kachitvichyanukul, Voratas and Schmeiser, Bruce W.,
  * "Binomial Random Variate Generation",
  * Communications of the ACM Vol. 31, 1988,
  * https://dl.acm.org/doi/pdf/10.1145/42372.42381

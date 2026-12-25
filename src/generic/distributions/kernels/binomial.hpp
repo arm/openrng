@@ -63,7 +63,7 @@ template <CPUFeatures> struct btpe {};
  * generates binomial elements using accept/reject approach.
  *
  * Based on:
- * Kachitvichyanukul, Voratas and Schmeise, Bruce W.,
+ * Kachitvichyanukul, Voratas and Schmeiser, Bruce W.,
  * "Binomial Random Variate Generation",
  * Communications of the ACM Vol. 31, 1988,
  * https://dl.acm.org/doi/pdf/10.1145/42372.42381
@@ -233,7 +233,7 @@ template <> struct BTPE<CPUFeatures::generic> {
     assert(generator != nullptr);
     /*
       BTPE produces valid variates for n*min(1-p,p)>30.
-      For cases where this is not satisied, we use inverse transform.
+      For cases where this is not satisfied, we use inverse transform.
     */
 
     if (n * std::min(p, 1.0 - p) > 30) {
