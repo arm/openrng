@@ -88,7 +88,7 @@ template <CPUFeatures> struct ptpe {};
 
 /**
  * PTPE (Poisson, Triangle, Parallelogram, Exponential)
- * generates binomial elements using accept/reject approach.
+ * generates Poisson elements using accept/reject approach.
  */
 template <> struct ptpe<CPUFeatures::generic> {
   Generator *generator;
